@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Tehseen Hamid — Frontend Developer</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+:root{
+  --ink:#0a0d0a;
+  --ink2:#10140f;
+  --panel:#151a14;
+  --panel2:#1a201a;
+  --line:rgba(212,255,61,0.14);
+  --line2:rgba(232,230,222,0.09);
+  --lime:#d4ff3d;
+  --lime-dim:rgba(212,255,61,0.14);
+  --amber:#ffb454;
+  --text:#e8e6de;
+  --muted:#8a9088;
+  --muted2:#5c6158;
+}
+html{scroll-behavior:smooth;}
+body{
+  font-family:'Inter',sans-serif;
+  background:var(--ink);
+  color:var(--text);
+  line-height:1.65;
+  overflow-x:hidden;
+}
+::selection{background:var(--lime);color:#0a0d0a;}
+a{color:inherit;}
+.mono{font-family:'JetBrains Mono',monospace;}
+.disp{font-family:'Space Grotesk',sans-serif;}
+
+/* grid + scanline backdrop */
+.bg-fx{
+  position:fixed;inset:0;z-index:0;pointer-events:none;
+  background-image:
+    linear-gradient(var(--line2) 1px,transparent 1px),
+    linear-gradient(90deg,var(--line2) 1px,transparent 1px);
+  background-size:64px 64px;
+  mask-image:radial-gradient(ellipse 80% 60% at 50% 0%,black 30%,transparent 85%);
+}
+.bg-glow{
+  position:fixed;inset:0;z-index:0;pointer-events:none;
+  background:
+    radial-gradient(ellipse 40% 35% at 85% 8%,rgba(212,255,61,0.10),transparent),
+    radial-gradient(ellipse 35% 30% at 8% 60%,rgba(255,180,84,0.06),transparent);
+}
+
+/* ─── PROFILE PHOTO ─── */
+.nav-logo .avatar{
+  width:32px;height:32px;border-radius:50%;object-fit:cover;
+  border:1px solid var(--line);
+}
+.hero-photo{
+  width:min(300px,80%);aspect-ratio:1/1;margin:0 auto 1.6rem;
+  border-radius:16px;overflow:hidden;position:relative;
+  border:1px solid var(--line2);box-shadow:0 30px 70px rgba(0,0,0,0.45);
+}
+.hero-photo::before{
+  content:'';position:absolute;inset:0;z-index:1;
+  background:linear-gradient(180deg,transparent 60%,rgba(10,13,10,0.55));
+  pointer-events:none;
+}
+.hero-photo img{width:100%;height:100%;object-fit:cover;display:block;}
+
+/* ─── NAV ─── */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:200;
+  padding:0 clamp(1.25rem,4vw,2.75rem);
+  background:rgba(10,13,10,0.72);
+  backdrop-filter:blur(16px);
+  border-bottom:1px solid var(--line2);
+}
+.nav-inner{
+  max-width:1180px;margin:0 auto;
+  display:flex;justify-content:space-between;align-items:center;height:68px;
+}
+.nav-logo{
+  font-family:'JetBrains Mono',monospace;font-size:1.02rem;font-weight:700;
+  text-decoration:none;color:var(--text);letter-spacing:-0.01em;
+  display:flex;align-items:center;gap:0.5rem;
+}
+.nav-logo .dot{color:var(--lime);}
+.nav-links{display:flex;gap:0.2rem;list-style:none;align-items:center;}
+.nav-links a{
+  font-family:'JetBrains Mono',monospace;
+  font-size:0.78rem;font-weight:500;color:var(--muted);
+  text-decoration:none;padding:0.5rem 0.95rem;border-radius:6px;
+  transition:all 0.2s;
+}
+.nav-links a::before{content:'./';color:var(--lime);opacity:0;margin-right:2px;transition:opacity 0.2s;}
+.nav-links a:hover{color:var(--text);}
+.nav-links a:hover::before{opacity:1;}
+.nav-cta{
+  font-family:'JetBrains Mono',monospace;font-size:0.76rem;font-weight:600;
+  color:var(--ink)!important;background:var(--lime);
+  padding:0.5rem 1.05rem!important;border-radius:6px;
+}
+.nav-cta::before{display:none;}
+.nav-cta:hover{color:var(--ink)!important;filter:brightness(1.12);}
+
+/* ─── HERO ─── */
+.hero{
+  min-height:100vh;display:flex;align-items:center;
+  max-width:1180px;margin:0 auto;padding:130px clamp(1.25rem,4vw,2.75rem) 60px;
+  gap:4rem;position:relative;z-index:1;
+}
+.hero-left{flex:1.15;}
+.term-tag{
+  display:inline-flex;align-items:center;gap:0.6rem;
+  border:1px solid var(--line);border-radius:6px;
+  padding:0.4rem 0.9rem;margin-bottom:2rem;
+  font-family:'JetBrains Mono',monospace;font-size:0.74rem;color:var(--lime);
+  background:rgba(212,255,61,0.05);
+}
+.term-tag .dot{width:6px;height:6px;border-radius:50%;background:#22c55e;animation:breathe 2s ease-in-out infinite;}
+@keyframes breathe{0%,100%{opacity:1;}50%{opacity:0.35;}}
+.hero h1{
+  font-family:'Space Grotesk',sans-serif;
+  font-size:clamp(2.6rem,5.4vw,4.1rem);
+  font-weight:700;line-height:1.06;
+  letter-spacing:-0.03em;margin-bottom:1.3rem;
+  color:var(--text);
+}
+.hero h1 .typed{color:var(--lime);}
+.cursor{display:inline-block;width:3px;height:0.85em;background:var(--lime);margin-left:4px;vertical-align:-0.1em;animation:blink 1s step-end infinite;}
+@keyframes blink{0%,49%{opacity:1;}50%,100%{opacity:0;}}
+.hero p{
+  font-size:1.02rem;color:var(--muted);
+  max-width:480px;line-height:1.85;margin-bottom:2.3rem;
+}
+.hero p b{color:var(--text);font-weight:600;}
+.hero-btns{display:flex;gap:0.9rem;flex-wrap:wrap;}
+.btn{
+  font-family:'JetBrains Mono',monospace;font-size:0.82rem;font-weight:600;
+  padding:0.85rem 1.6rem;border-radius:7px;
+  text-decoration:none;cursor:pointer;border:none;
+  transition:all 0.22s;display:inline-flex;align-items:center;gap:0.5rem;
+}
+.btn-solid{background:var(--lime);color:var(--ink);}
+.btn-solid:hover{transform:translateY(-2px);box-shadow:0 10px 28px rgba(212,255,61,0.22);}
+.btn-line{background:transparent;color:var(--text);border:1px solid var(--line2);}
+.btn-line:hover{border-color:var(--lime);color:var(--lime);transform:translateY(-2px);}
+
+/* terminal card */
+.hero-right{flex:1;min-width:0;}
+.term-window{
+  background:var(--panel);border:1px solid var(--line2);border-radius:12px;
+  overflow:hidden;box-shadow:0 30px 70px rgba(0,0,0,0.45);
+}
+.term-bar{
+  display:flex;align-items:center;gap:0.4rem;
+  padding:0.7rem 0.9rem;border-bottom:1px solid var(--line2);background:var(--panel2);
+}
+.term-bar span{width:10px;height:10px;border-radius:50%;background:#3a3f38;}
+.term-bar .fname{margin-left:0.6rem;font-family:'JetBrains Mono',monospace;font-size:0.72rem;color:var(--muted2);}
+.term-body{padding:1.3rem 1.4rem;font-family:'JetBrains Mono',monospace;font-size:0.82rem;line-height:1.95;color:var(--muted);}
+.term-body .k{color:#c792ea;}
+.term-body .s{color:var(--amber);}
+.term-body .c{color:var(--muted2);}
+.term-body .fn{color:#82aaff;}
+.term-body .p{color:var(--lime);}
+.term-body .indent{padding-left:1.3rem;}
+
+/* ─── SECTION COMMON ─── */
+.section-wrap{max-width:1180px;margin:0 auto;padding:100px clamp(1.25rem,4vw,2.75rem);position:relative;z-index:1;}
+.section-head{display:flex;align-items:baseline;gap:1rem;margin-bottom:3rem;flex-wrap:wrap;}
+.section-tag{
+  font-family:'JetBrains Mono',monospace;
+  font-size:0.78rem;font-weight:500;
+  color:var(--lime);white-space:nowrap;
+}
+.section-tag .p1{color:var(--muted2);}
+.section-title{
+  font-family:'Space Grotesk',sans-serif;font-size:2.1rem;font-weight:700;
+  letter-spacing:-0.03em;color:var(--text);
+}
+.rule{height:1px;background:var(--line2);flex:1;min-width:40px;}
+
+/* ─── PROJECTS bento ─── */
+.projects-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:1.1rem;}
+.proj-card{
+  background:var(--panel);border:1px solid var(--line2);
+  border-radius:14px;padding:1.8rem;
+  text-decoration:none;color:inherit;display:flex;flex-direction:column;
+  position:relative;overflow:hidden;
+  transition:all 0.3s cubic-bezier(0.4,0,0.2,1);
+  grid-column:span 3;
+}
+.proj-card.big{grid-column:span 4;}
+.proj-card.small{grid-column:span 2;}
+.proj-card::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:2px;
+  background:var(--lime);transform:scaleX(0);transform-origin:left;transition:transform 0.35s;
+}
+.proj-card:hover{border-color:var(--line);transform:translateY(-5px);box-shadow:0 20px 50px rgba(0,0,0,0.35);}
+.proj-card:hover::before{transform:scaleX(1);}
+.proj-header{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:1.4rem;}
+.proj-badge{
+  font-family:'JetBrains Mono',monospace;font-size:0.66rem;font-weight:600;letter-spacing:0.06em;
+  text-transform:uppercase;padding:0.28rem 0.65rem;border-radius:5px;
+  background:var(--lime-dim);color:var(--lime);border:1px solid rgba(212,255,61,0.22);
+}
+.proj-arrow{
+  width:32px;height:32px;border-radius:50%;
+  background:var(--panel2);border:1px solid var(--line2);
+  display:flex;align-items:center;justify-content:center;
+  font-size:0.95rem;color:var(--muted);flex-shrink:0;
+  transition:all 0.3s;
+}
+.proj-card:hover .proj-arrow{background:var(--lime);border-color:var(--lime);color:var(--ink);transform:rotate(45deg);}
+.proj-card h3{
+  font-family:'Space Grotesk',sans-serif;font-size:1.18rem;font-weight:600;
+  color:var(--text);margin-bottom:0.55rem;letter-spacing:-0.01em;
+}
+.proj-card p{font-size:0.87rem;color:var(--muted);line-height:1.75;margin-bottom:1.2rem;flex:1;}
+.proj-tags{display:flex;gap:0.45rem;flex-wrap:wrap;margin-top:auto;}
+.proj-tag{
+  font-family:'JetBrains Mono',monospace;font-size:0.68rem;font-weight:500;
+  padding:0.22rem 0.55rem;border-radius:5px;
+  background:var(--panel2);border:1px solid var(--line2);color:var(--muted2);
+}
+
+/* ─── SKILLS ─── */
+.skills-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;}
+.skill-card{background:var(--panel);border:1px solid var(--line2);border-radius:12px;padding:1.4rem;transition:all 0.3s;}
+.skill-card:hover{border-color:var(--line);transform:translateY(-3px);}
+.skill-card .num{font-family:'JetBrains Mono',monospace;font-size:0.7rem;color:var(--muted2);margin-bottom:0.9rem;}
+.skill-card h4{font-family:'Space Grotesk',sans-serif;font-size:0.9rem;font-weight:600;color:var(--text);margin-bottom:0.8rem;}
+.skill-list{list-style:none;}
+.skill-list li{font-size:0.82rem;color:var(--muted);padding:0.28rem 0;display:flex;align-items:center;gap:0.5rem;}
+.skill-list li::before{content:'▸';color:var(--lime);font-size:0.65rem;}
+
+/* ─── ABOUT ─── */
+.about-grid{display:grid;grid-template-columns:1.25fr 1fr;gap:3.5rem;align-items:start;}
+.about-text p{font-size:0.97rem;color:var(--muted);line-height:1.95;margin-bottom:1.1rem;}
+.about-cards{display:flex;flex-direction:column;gap:0.7rem;}
+.about-row{
+  background:var(--panel);border:1px solid var(--line2);border-radius:9px;
+  padding:0.85rem 1.15rem;display:flex;justify-content:space-between;align-items:center;
+  font-family:'JetBrains Mono',monospace;font-size:0.8rem;transition:border-color 0.2s;
+}
+.about-row:hover{border-color:var(--line);}
+.about-row .lbl{color:var(--muted2);}
+.about-row .val{color:var(--text);font-weight:500;}
+.about-row .val.accent{color:var(--lime);}
+
+/* ─── CONTACT ─── */
+.contact-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.1rem;}
+.contact-card{
+  background:var(--panel);border:1px solid var(--line2);border-radius:12px;padding:1.6rem;
+  text-decoration:none;display:block;transition:all 0.3s;position:relative;overflow:hidden;
+}
+.contact-card::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:2px;
+  background:var(--lime);transform:scaleX(0);transform-origin:left;transition:transform 0.3s;
+}
+.contact-card:hover{border-color:var(--line);transform:translateY(-4px);}
+.contact-card:hover::before{transform:scaleX(1);}
+.contact-lbl{font-family:'JetBrains Mono',monospace;font-size:0.68rem;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:var(--lime);margin-bottom:0.6rem;}
+.contact-val{font-size:0.92rem;color:var(--text);font-weight:500;}
+.contact-sub{font-family:'JetBrains Mono',monospace;font-size:0.72rem;color:var(--muted2);margin-top:0.35rem;}
+
+/* ─── FOOTER ─── */
+footer{border-top:1px solid var(--line2);padding:2rem clamp(1.25rem,4vw,2.75rem);text-align:center;position:relative;z-index:1;}
+footer p{font-family:'JetBrains Mono',monospace;font-size:0.75rem;color:var(--muted2);}
+
+/* ─── REVEAL ─── */
+.reveal{opacity:0;transform:translateY(24px);transition:opacity 0.7s ease,transform 0.7s ease;}
+.reveal.visible{opacity:1;transform:translateY(0);}
+
+.divider{max-width:1180px;margin:0 auto;padding:0 clamp(1.25rem,4vw,2.75rem);}
+.divider::after{content:'';display:block;height:1px;background:var(--line2);}
+
+@media(max-width:860px){
+  .hero{flex-direction:column;padding-top:100px;gap:2.5rem;}
+  .projects-grid{grid-template-columns:1fr;}
+  .proj-card,.proj-card.big,.proj-card.small{grid-column:span 1;}
+  .skills-grid{grid-template-columns:1fr 1fr;}
+  .about-grid{grid-template-columns:1fr;gap:2rem;}
+  .contact-grid{grid-template-columns:1fr;}
+  .nav-links li:not(:first-child):not(:last-child){display:none;}
+}
+</style>
+</head>
+<body>
+<div class="bg-fx"></div>
+<div class="bg-glow"></div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <a href="#" class="nav-logo"><img src="profile.png" alt="Tehseen Hamid" class="avatar"/>tehseen<span class="dot">.</span>dev</a>
+    <ul class="nav-links">
+      <li><a href="#projects">projects</a></li>
+      <li><a href="#skills">skills</a></li>
+      <li><a href="#about">about</a></li>
+      <li><a href="https://wa.me/923276099669" target="_blank" rel="noopener" class="nav-cta">Message me</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-left reveal">
+    <div class="term-tag"><span class="dot"></span>available for hire</div>
+    <h1>Building fast, <br>polished<br><span class="typed">web experiences</span><span class="cursor"></span></h1>
+    <p>I'm <b>Tehseen Hamid</b>, a frontend developer and Software Engineering student in Swat, Pakistan. I turn ideas into responsive, interactive interfaces that feel considered down to the last pixel.</p>
+    <div class="hero-btns">
+      <a href="#projects" class="btn btn-solid">View projects →</a>
+      <a href="https://wa.me/923276099669" target="_blank" rel="noopener" class="btn btn-line">Chat on WhatsApp</a>
+      <a href="https://github.com/tehseenhamid" target="_blank" rel="noopener" class="btn btn-line">GitHub</a>
+    </div>
+  </div>
+  <div class="hero-right reveal">
+    <div class="hero-photo"><img src="profile.png" alt="Tehseen Hamid"/></div>
+    <div class="term-window">
+      <div class="term-bar"><span></span><span></span><span></span><div class="fname">tehseen.json</div></div>
+      <div class="term-body">
+<div><span class="c">{</span></div>
+<div class="indent"><span class="p">"name"</span><span class="c">:</span> <span class="s">"Tehseen Hamid"</span><span class="c">,</span></div>
+<div class="indent"><span class="p">"role"</span><span class="c">:</span> <span class="s">"Frontend Developer"</span><span class="c">,</span></div>
+<div class="indent"><span class="p">"location"</span><span class="c">:</span> <span class="s">"Swat, Pakistan"</span><span class="c">,</span></div>
+<div class="indent"><span class="p">"education"</span><span class="c">:</span> <span class="s">"COMSATS Attock — 6th sem"</span><span class="c">,</span></div>
+<div class="indent"><span class="p">"stack"</span><span class="c">:</span> <span class="c">[</span><span class="s">"React"</span><span class="c">,</span> <span class="s">"Next.js"</span><span class="c">,</span> <span class="s">"Tailwind"</span><span class="c">],</span></div>
+<div class="indent"><span class="p">"status"</span><span class="c">:</span> <span class="fn">openToWork</span><span class="c">(),</span></div>
+<div class="indent"><span class="p">"contact"</span><span class="c">:</span> <span class="s">"+92 327 6099669"</span></div>
+<div><span class="c">}</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- PROJECTS -->
+<div class="section-wrap" id="projects">
+  <div class="section-head reveal">
+    <span class="section-tag"><span class="p1">~/</span>projects</span>
+    <div class="rule"></div>
+    <h2 class="section-title">Featured Work</h2>
+  </div>
+  <div class="projects-grid">
+    <a href="https://tehseenhamid.github.io/School_Website/" target="_blank" rel="noopener" class="proj-card big reveal">
+      <div class="proj-header">
+        <span class="proj-badge">Frontend</span>
+        <span class="proj-arrow">↗</span>
+      </div>
+      <h3>SEPAL School Website</h3>
+      <p>A fully responsive school website with smooth animations, admissions pages, faculty profiles, gallery, and contact functionality — built for SEPAL International Private School System.</p>
+      <div class="proj-tags"><span class="proj-tag">HTML5</span><span class="proj-tag">CSS3</span><span class="proj-tag">JavaScript</span></div>
+    </a>
+    <a href="https://tehseenhamid.github.io/Ai_Chatbot/" target="_blank" rel="noopener" class="proj-card small reveal">
+      <div class="proj-header">
+        <span class="proj-badge">React / Next.js</span>
+        <span class="proj-arrow">↗</span>
+      </div>
+      <h3>NOVA AI Frontend</h3>
+      <p>A futuristic AI chatbot interface with glassmorphism, dark/light theme, live chat UI, and fluid Framer Motion animation.</p>
+      <div class="proj-tags"><span class="proj-tag">React.js</span><span class="proj-tag">Next.js</span><span class="proj-tag">Tailwind</span></div>
+    </a>
+    <a href="https://tehseenhamid.github.io/XaviersCarRentalWebsite/" target="_blank" rel="noopener" class="proj-card small reveal">
+      <div class="proj-header">
+        <span class="proj-badge">Full-Stack WIP</span>
+        <span class="proj-arrow">↗</span>
+      </div>
+      <h3>Xavier Car Rental</h3>
+      <p>A luxury car rental platform with dynamic fleet filtering, booking sections, and an in-progress auth backend.</p>
+      <div class="proj-tags"><span class="proj-tag">HTML5</span><span class="proj-tag">CSS3</span><span class="proj-tag">JS</span></div>
+    </a>
+    <a href="https://tehseenhamid.github.io/elite_wheels-car-rental/" target="_blank" rel="noopener" class="proj-card big reveal">
+      <div class="proj-header">
+        <span class="proj-badge">Frontend</span>
+        <span class="proj-arrow">↗</span>
+      </div>
+      <h3>Elite Wheels — Luxury Rentals</h3>
+      <p>A premium dark-themed car rental site with glassmorphism design, custom cursor effects, animated stat counters, scroll reveal, and WhatsApp integration.</p>
+      <div class="proj-tags"><span class="proj-tag">HTML5</span><span class="proj-tag">CSS3</span><span class="proj-tag">JavaScript</span></div>
+    </a>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- SKILLS -->
+<div class="section-wrap" id="skills">
+  <div class="section-head reveal">
+    <span class="section-tag"><span class="p1">~/</span>skills</span>
+    <div class="rule"></div>
+    <h2 class="section-title">Skills &amp; Tools</h2>
+  </div>
+  <div class="skills-grid">
+    <div class="skill-card reveal">
+      <div class="num">01</div>
+      <h4>Languages</h4>
+      <ul class="skill-list"><li>HTML5</li><li>CSS3</li><li>JavaScript</li><li>Python</li></ul>
+    </div>
+    <div class="skill-card reveal">
+      <div class="num">02</div>
+      <h4>Frameworks</h4>
+      <ul class="skill-list"><li>React.js</li><li>Next.js</li><li>Tailwind CSS</li><li>Framer Motion</li></ul>
+    </div>
+    <div class="skill-card reveal">
+      <div class="num">03</div>
+      <h4>Tools</h4>
+      <ul class="skill-list"><li>Git &amp; GitHub</li><li>REST APIs</li><li>Responsive Design</li><li>VS Code</li></ul>
+    </div>
+    <div class="skill-card reveal">
+      <div class="num">04</div>
+      <h4>Design</h4>
+      <ul class="skill-list"><li>UI/UX Design</li><li>Glassmorphism</li><li>Animation</li><li>Mobile-first</li></ul>
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- ABOUT -->
+<div class="section-wrap" id="about">
+  <div class="section-head reveal">
+    <span class="section-tag"><span class="p1">~/</span>about</span>
+    <div class="rule"></div>
+    <h2 class="section-title">About Me</h2>
+  </div>
+  <div class="about-grid">
+    <div class="about-text reveal">
+      <p>I am a 6th semester Software Engineering student at COMSATS University Islamabad, Attock Campus — passionate about crafting digital experiences that are both visually striking and technically solid.</p>
+      <p>My work spans school platforms, luxury car rental sites, and AI-inspired interfaces. I focus on getting the details right: smooth animations, pixel-perfect layouts, and responsive design that works beautifully on every device.</p>
+      <p>Currently expanding into full-stack development, adding backend, authentication, and database skills to complement my frontend foundation. Open to internships, freelance projects, and meaningful collaborations.</p>
+    </div>
+    <div class="about-cards reveal">
+      <div class="about-row"><span class="lbl">location</span><span class="val">Swat, Pakistan</span></div>
+      <div class="about-row"><span class="lbl">university</span><span class="val">COMSATS Attock</span></div>
+      <div class="about-row"><span class="lbl">semester</span><span class="val">6th</span></div>
+      <div class="about-row"><span class="lbl">focus</span><span class="val">Frontend Development</span></div>
+      <div class="about-row"><span class="lbl">projects</span><span class="val">4+</span></div>
+      <div class="about-row"><span class="lbl">status</span><span class="val accent">open_to_work</span></div>
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- CONTACT -->
+<div class="section-wrap" id="contact">
+  <div class="section-head reveal">
+    <span class="section-tag"><span class="p1">~/</span>contact</span>
+    <div class="rule"></div>
+    <h2 class="section-title">Get In Touch</h2>
+  </div>
+  <div class="contact-grid">
+    <a href="https://wa.me/923276099669" target="_blank" rel="noopener" class="contact-card reveal">
+      <div class="contact-lbl">WhatsApp</div>
+      <div class="contact-val">+92 327 6099669</div>
+      <div class="contact-sub">tap to open chat →</div>
+    </a>
+    <a href="https://github.com/tehseenhamid" target="_blank" rel="noopener" class="contact-card reveal">
+      <div class="contact-lbl">GitHub</div>
+      <div class="contact-val">github.com/tehseenhamid</div>
+      <div class="contact-sub">view repositories →</div>
+    </a>
+    <a href="https://www.linkedin.com/in/tehseen-hamid-088399322/" target="_blank" rel="noopener" class="contact-card reveal">
+      <div class="contact-lbl">LinkedIn</div>
+      <div class="contact-val">tehseen-hamid</div>
+      <div class="contact-sub">connect with me →</div>
+    </a>
+  </div>
+</div>
+
+<footer>
+  <p>designed &amp; built by Tehseen Hamid · Swat, Pakistan · 2026</p>
+</footer>
+
+<script>
+const obs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');}});
+},{threshold:0.1,rootMargin:'0px 0px -50px 0px'});
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+</script>
+</body>
+</html>
